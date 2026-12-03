@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120" fill="none">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" stroke="#90a59c" stroke-opacity=".22" stroke-width=".7"/>
+    </pattern>
+    <pattern id="shale" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v4" stroke="#69847c" stroke-width="1.3"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".18" stop-color="white"/>
+      <stop offset=".88" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><path fill="url(#fade)" d="M0 0h480v120H0z"/></mask>
+  </defs>
+  <g mask="url(#edges)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 9h480v99H0z" fill="url(#grid)"/>
+    <path d="m0 95 39-23 13 3 36-32 19 16 24-29 12 9 11-2 32 29 44-33 13 7 28-23 12 17 9-5 34 29 23-25 16 10 16-6 28 30 18-11 38 29 25 6" fill="#e1e8df" stroke="#afbeb4"/>
+    <path d="m0 100 48-13 22-16 14-4 18-16 9 9 13-5 11 8 15-7 14 4 25-26 8 3 19-16 15 13 15 1 11 13 13 3 34-40 8 3 12 22 11 7 17 1 23 23 10-6 35 18 13-8 43 23" fill="#f3f5ef" stroke="#789187" stroke-width="1.25"/>
+    <g fill="url(#shale)">
+      <path d="m102 51-6 17 5 1-13 14 26-16-3-7zm87-17-7 18 7-5-8 15 18-19-2-6zm27-13-4 18 5-2-10 17 8-3-14 18 30-28 15-6-15-1zm88-10-6 20 4 1-16 19 10-4-10 17 9-4-13 19 26-20 1-9 12-10 10 1-7-5-12-22zm48 33-5 12 4 1-10 12 19-10 15 8z"/>
+    </g>
+    <g stroke="#8ba095" stroke-width="1">
+      <path d="m31 94 33-8 19-12 10-3m32-13-6 12 4-2-19 18m46-30-9 13 3-1-12 12m70-18-9 6-16 15-19 6m54-43-13 14-7 2-23 17m60-40-7 11 4-2-18 17m59-14-12 9-8 1-33 21m87-45-21 25-10 3-16 16m48-32-14 18-7 3-15 17m47-44-11 14 5-2-14 13m35-8-10 11-14 6m45-13-9 11-11 5m38-8 13 8 18 4"/>
+    </g>
+    <path d="m0 104 52-9 28-9 16 3 33-13 16 3 22-10 18 6 15-2 17 7 36-14 16 4 24-10 13 6 21-4 20 10 13-2 29 13 20-6 31 12 40 7" fill="#e3eae1" stroke="#a2b3a8"/>
+    <path d="m24 105 53-11 27 1 26-9 19 2 28-8m3 12 28-8 13 1 24-10m-13 18 29-11 15-2 17-11m30 7 11-4 23 9m15 6 16 1 19 6" stroke="#bac8bc"/>
+    <path d="M0 108h480" stroke="#a9b9ae"/>
+  </g>
+</svg>
