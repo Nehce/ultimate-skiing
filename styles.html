@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<script type="module" crossorigin src="/ultimate-skiing/assets/styles-D4DzgQ7d.js"></script>
+<link rel="modulepreload" crossorigin href="/ultimate-skiing/assets/scene-C5iIKMvI.js">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>教学画风校样 · Alpine Lab</title>
+  <style>
+    body {
+      margin: 0;
+      background: #163040;
+      color: white;
+      font: 16px system-ui;
+      text-align: center;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: min(62vh, 72vw);
+      touch-action: pan-y;
+    }
+    nav {
+      padding: 1rem;
+    }
+    a {
+      color: inherit;
+      margin: 0 0.6em;
+    }
+    button,
+    select {
+      padding: 0.6em;
+    }
+  </style>
+  <nav><a href="?style=A">A 原版</a><a href="?style=B">B 三级</a><a href="?style=C">C 雪面</a></nav>
+  <canvas aria-label="基础平行画风对照"></canvas>
+  <select aria-label="机位">
+    <option value="perspective">斜前</option>
+    <option value="side">滑行侧面</option>
+    <option value="skiSide">雪板侧面</option>
+    <option value="front">正面</option>
+    <option value="feet">足部</option>
+  </select>
+  <button id="guides">髋踝辅助线</button
+  ><button id="edge">换刃</button
+  ><button id="deep">深屈膝</button
+  ><button id="play">半速播放</button>
+</html>

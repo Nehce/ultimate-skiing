@@ -1,0 +1,1 @@
+import"./scene-C5iIKMvI.js";import{t as e}from"./player-Cn1JaetC.js";import{t}from"./playback-AGfe7cBr.js";var n=new URLSearchParams(location.search).has(`same`);e(document.querySelector(`#pair`),{poster:n?`same.jpg`:`compare.jpg`,compare:t(n?`basic`:`shortTurn`),lab:!1,labels:[`基础平行`,n?`基础平行`:`小弯`],cue:`拖动画面同步旋转，滚轮缩放。观察两腿屈伸和板头朝向。`});
