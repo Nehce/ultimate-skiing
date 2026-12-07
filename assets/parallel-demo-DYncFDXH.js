@@ -1,0 +1,1 @@
+import{t as e}from"./player-vgtpfuec.js";e(document.querySelector(`[data-parallel-demo]`),{turn:1,phase:`transition`,view:`skiSide`,guide:`foreaft`,poster:`parallel-transition.webp`,cue:`基础平行 · 第二弯换弯。橙线过髋，紫线过双踝中点。看橙线怎样相对紫线向板头移动。`,stillCue:`基础平行 · 第二弯换弯。左图为换弯开始，右图为新外板建立支撑。对照橙色髋线与紫色双踝中点线沿板长的相对位置。`});

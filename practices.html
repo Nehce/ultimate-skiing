@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="按能力、水平、目标技术和场景查找双板练习，或直接打开一套前后平衡雪场训练。" />
+    <title>双板滑雪练习库 · Alpine Lab</title>
+    <script type="module" crossorigin src="./assets/practices-DvHjfKZx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/lesson-CuV0Wt_R.css">
+  </head>
+  <body class="teaching-catalog">
+    <header class="site-navigation">
+      <div class="site-navigation-inner">
+        <a class="site-mark" href="./" aria-label="Alpine Lab 首页">Alpine<span>Lab</span></a>
+        <nav class="site-links" aria-label="全站导航">
+          <a href="./learn.html">学习路线</a>
+          <a href="./problems.html">问题与纠错</a>
+          <a href="./practices.html" aria-current="page">练习库</a>
+          <a href="./fore-aft.html">技术百科</a>
+          <a href="./lab.html">3D 实验室</a>
+        </nav>
+        
+      </div>
+    </header>
+    <main>
+      <h1>练习库</h1>
+      <p class="lead">选一个练习，或按专项从原地练到滑行。</p>
+      <nav class="lesson-actions" aria-label="练习方式">
+        <a href="./training-fore-aft.html">今天练什么</a>
+        <a href="./practice-fore-aft.html">前后平衡专项</a>
+      </nav>
+
+      <h2>找一个练习</h2>
+      <form class="exercise-filters" aria-label="筛选练习" hidden>
+        <div class="filter-field"><label for="filter-ability">能力</label><select id="filter-ability" name="ability">
+          <option value="">全部能力</option><option value="fore-aft">前后平衡</option><option value="steering">转向</option>
+        </select></div>
+        <div class="filter-field"><label for="filter-level">水平</label><select id="filter-level" name="level">
+          <option value="">全部水平</option><option value="start">第一次滑雪</option><option value="wedge">犁式到平行</option><option value="parallel">基础平行</option>
+        </select></div>
+        <div class="filter-field"><label for="filter-technique">目标技术</label><select id="filter-technique" name="technique">
+          <option value="">全部技术</option><option value="stance">基础站姿</option><option value="wedge">犁式转弯</option><option value="parallel">基础平行转弯</option>
+        </select></div>
+        <div class="filter-field"><label for="filter-setting">场景</label><select id="filter-setting" name="setting">
+          <option value="">全部场景</option><option value="indoors">室内无雪</option><option value="stationary">雪上原地</option><option value="sliding">雪上滑行</option>
+        </select></div>
+        <div class="filter-summary">
+          <output role="status" aria-live="polite"></output><button type="reset">清除筛选</button>
+        </div>
+      </form>
+      <p id="no-exercises" hidden>这个组合暂时没有练习。试试放宽一个条件，或清除筛选。</p>
+      <ul class="exercise-grid">
+        <li class="exercise-card" data-ability="fore-aft" data-level="start wedge parallel" data-technique="stance" data-setting="indoors">
+          <h3><a href="./practice-indoor-stance.html">找脚底支撑</a></h3>
+          <p>穿平底鞋小幅屈踝，找全脚掌贴地的感觉。</p>
+          <span>前后平衡 · 基础站姿 · 室内无雪</span>
+        </li>
+        <li class="exercise-card" data-ability="fore-aft" data-level="wedge parallel" data-technique="parallel" data-setting="stationary">
+          <h3><a href="./practice-boot-tongue.html">穿雪靴感受靴舌</a></h3>
+          <p>在平地练小幅屈踝与放松，感受小腿接触靴舌的变化。</p>
+          <span>前后平衡 · 基础平行转弯 · 雪上原地</span>
+        </li>
+        <li class="exercise-card" data-ability="fore-aft" data-level="parallel" data-technique="parallel" data-setting="sliding">
+          <h3><a href="./practice-parallel-transition.html">在缓坡换弯时跟上双脚</a></h3>
+          <p>用熟悉的长弯练前后调节，请同伴从侧面复拍。</p>
+          <span>前后平衡 · 基础平行转弯 · 雪上滑行</span>
+        </li>
+        <li class="exercise-card" data-ability="steering" data-level="wedge" data-technique="wedge" data-setting="sliding">
+          <h3><a href="./practice-wedge-turns.html">用犁式连起左右弯</a></h3>
+          <p>在能随时停住的速度下，练习连续改变方向。</p>
+          <span>转向 · 犁式转弯 · 雪上滑行</span>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

@@ -1,25 +1,60 @@
 <!doctype html>
 <html lang="zh-CN">
-<script type="module" crossorigin src="/ultimate-skiing/assets/beginner-CsLaIJ1J.js"></script>
-<link rel="modulepreload" crossorigin href="/ultimate-skiing/assets/scene-C5iIKMvI.js">
-<link rel="modulepreload" crossorigin href="/ultimate-skiing/assets/playback-AGfe7cBr.js">
-<link rel="modulepreload" crossorigin href="/ultimate-skiing/assets/player-Cn1JaetC.js">
-<link rel="stylesheet" crossorigin href="/ultimate-skiing/assets/player-CaKwIXDz.css">
+<script type="module" crossorigin src="./assets/beginner-DyBZGz66.js"></script>
+<link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+<link rel="modulepreload" crossorigin href="./assets/scene-DI4Lnir8.js">
+<link rel="modulepreload" crossorigin href="./assets/playback-B4TUn0bq.js">
+<link rel="modulepreload" crossorigin href="./assets/player-vgtpfuec.js">
+<link rel="stylesheet" crossorigin href="./assets/lesson-CuV0Wt_R.css">
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="看犁式制动、左右转弯和内板跟进至平行，练习连续控速转弯并自查下一步。" />
   <title>从犁式到平行 · Alpine Lab</title>
+  <header class="site-navigation">
+      <div class="site-navigation-inner">
+        <a class="site-mark" href="./" aria-label="Alpine Lab 首页">Alpine<span>Lab</span></a>
+        <nav class="site-links" aria-label="全站导航">
+          <a href="./learn.html">学习路线</a>
+          <a href="./problems.html">问题与纠错</a>
+          <a href="./practices.html">练习库</a>
+          <a href="./fore-aft.html">技术百科</a>
+          <a href="./lab.html">3D 实验室</a>
+        </nav>
+        
+      </div>
+    </header>
   <main>
-    <header><a href="./lesson.html">ALPINE LAB　/　入门动作</a></header>
-    <h1>从犁式到平行</h1>
+    <header id="green-intro" hidden>
+      <nav class="context-links" aria-label="所属阶段"><a href="./learn.html#green">绿级学习路线</a></nav>
+      <h1 tabindex="-1">犁式制动</h1>
+      <p>第一次滑雪先熟悉装备和穿板移动。能在缓坡平稳直滑后，练习打开板尾，用犁式减速。</p>
+    </header>
+    <header id="blue-intro">
+      <nav class="context-links" aria-label="所属阶段"><a href="./learn.html#blue">蓝级学习路线</a></nav>
+      <h1 tabindex="-1">从犁式到平行</h1>
+      <p>如果你已能在缓坡用犁式减速停下，接下来练连续向左右转弯，再看内板怎样跟上外板。<a href="#brake">先看犁式制动</a>。</p>
+    </header>
     <nav id="chapters" aria-label="选择动作片段"></nav>
     <section id="demo"></section>
-    <p>选择片段即可单独循环。速度、弯形和板间夹角由动画设定，画面不提供受力或承重判断。</p>
+    <p>速度、弯形和板间夹角由动画设定。用画面观察姿态、板形和轨迹。</p>
+    <section id="green-next" hidden>
+      <h2>自查与下一步</h2>
+      <p>能在缓坡用犁式减速，多次在预定位置停住后，就可以<a href="#left">进入蓝级，练习左右转弯</a>。</p>
+    </section>
+    <section id="blue-practice">
+      <h2>按这个顺序练</h2>
+      <ol class="lesson-steps">
+        <li><strong>先能停住</strong>　选熟悉的缓坡，练习用犁式减速，在预定位置停下。</li>
+        <li><strong>连起左右弯</strong>　做<a href="./practice-wedge-turns.html">用犁式连起左右弯</a>练习，用可控的速度完成每个弯。</li>
+        <li><strong>观察内板跟进</strong>　看俯视片段里两块板怎样逐渐朝向一致。若换弯后髋反复跟不上双脚，先做<a href="./practice-boot-tongue.html">平地靴舌练习</a>。</li>
+      </ol>
+      <h2>自查与下一步</h2>
+      <p>从同伴拍的几个连续弯里，看你能否向左右连续转弯、用弯形控速，以及内板能否在弯中逐渐跟上。能稳定做到时，进入<a href="./parallel.html">基础平行转弯</a>。</p>
+    </section>
     <h2>技术验证 · 单脚离雪</h2>
-    <p>这两段只用于检查模型的接雪和雪痕，不是练习建议。</p>
+    <p>选择一侧，检查模型的单脚离雪与接雪。</p>
     <nav id="checks" aria-label="选择离雪侧"></nav>
-    <h2>回看动作</h2>
-    <p>从正面看板尾分开，再换到俯视，拖动时间条检查内板何时跟上外板。</p>
     <p>
       参考 <a href="https://www.snowsportaustria.at/lehrwege/ski/">Snowsport Austria 教学大纲</a>及
       <a

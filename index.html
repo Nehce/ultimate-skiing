@@ -2,254 +2,109 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#182d30" />
-    <title>滑雪技术实验室 · Alpine Lab</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b7464'/%3E%3Cpath d='m6 34 16-24 7 11 4-5 10 18H30l-8-12-8 12Z' fill='white'/%3E%3C/svg%3E"
-    />
-    <script type="module" crossorigin src="/ultimate-skiing/assets/index-pTw-GPp3.js"></script>
-    <link rel="modulepreload" crossorigin href="/ultimate-skiing/assets/scene-C5iIKMvI.js">
-    <link rel="modulepreload" crossorigin href="/ultimate-skiing/assets/playback-AGfe7cBr.js">
-    <link rel="stylesheet" crossorigin href="/ultimate-skiing/assets/index-IpyGfkxZ.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="看懂双板滑雪动作。对比常见问题，按阶段学滑雪，选一个练习带到下一趟。" />
+    <title>双板滑雪学习与纠错 · Alpine Lab</title>
+    <script>
+      {
+        const old = new URL(location.href);
+        const labKeys = ['tech', 'turn', 'phase', 'view', 'at'];
+        const labAnchors = ['#observe', '#scene', '#viewport', '#conditions', '#pose-analysis'];
+        if (labKeys.some((key) => old.searchParams.has(key)) || labAnchors.includes(old.hash)) {
+          const target = new URL('./lab.html', old);
+          target.search = old.search;
+          target.hash = old.hash;
+          location.replace(target);
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Br1_VJsD.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BhsR-0OY.css">
   </head>
   <body>
-    <header class="site-head">
-      <div class="head-inner">
-        <a class="brand" href="#observe" aria-label="Alpine Lab 首页"
-          ><svg viewBox="0 0 48 42" aria-hidden="true">
-            <path d="m1 35 20-30 9 14 4-7 14 23H35l-14-21-14 21z" fill="currentColor" />
-            <path d="m16 35 7-11 7 11z" fill="#10a387" /></svg
-          ><span>Alpine<span class="brand-light">Lab</span></span></a
-        >
-        <button id="sources" class="text-button"><i data-icon="book"></i>教学参考</button>
+    <header class="site-navigation">
+      <div class="site-navigation-inner">
+        <a class="site-mark" href="./" aria-current="page" aria-label="Alpine Lab 首页">Alpine<span>Lab</span></a>
+        <nav class="site-links" aria-label="全站导航">
+          <a href="./learn.html">学习路线</a>
+          <a href="./problems.html">问题与纠错</a>
+          <a href="./practices.html">练习库</a>
+          <a href="./fore-aft.html">技术百科</a>
+          <a href="./lab.html">3D 实验室</a>
+        </nav>
+        
       </div>
     </header>
-    <main id="observe">
-      <div class="intro">
-        <div>
-          <h1>滑雪技术实验室</h1>
-          <p>观察基础平行与小弯的转换节奏，也可在同一弯形位置对照刻滑与搓雪。</p>
+    <main class="home">
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="hero-intro">
+          <h1 id="home-title">看懂双板<span>滑雪动作</span></h1>
+          <p>从会做的动作学起，找到下一趟要练的动作。</p>
+          <nav class="hero-actions" aria-label="从这里开始">
+            <a href="./learn.html">学滑雪</a>
+            <a href="./problems.html">找问题</a>
+            <a href="./training-fore-aft.html">今天练什么</a>
+          </nav>
         </div>
-        <img class="intro-ridge" src="/ultimate-skiing/alpine-ridge.svg" alt="" width="480" height="120" />
-      </div>
-      <div class="workspace">
-        <section class="observer" aria-labelledby="viewer-title">
-          <div class="card-head viewer-head">
-            <h2 id="viewer-title"><i data-icon="cube"></i>3D模型示范</h2>
-            <div class="mode-pickers" id="tech">
-              <div><span>动作示范</span><div class="segmented tech" role="group" aria-label="动作示范">
-                <button data-tech="basic" aria-pressed="true">基础平行</button><button data-tech="shortTurn" aria-pressed="false">小弯</button>
-              </div></div>
-              <div><span>技术对照</span><div class="segmented tech" role="group" aria-label="技术对照">
-                <button data-tech="carve" aria-pressed="false">纯刻滑</button><button data-tech="skid" aria-pressed="false">主动搓雪</button>
-              </div></div>
-            </div>
+        <figure class="hero-demo">
+          <div class="hero-video-frame">
+            <video controls loop muted playsinline preload="none" width="960" height="448"
+              poster="./keyframes/home-transition.webp" aria-label="从侧面同步对照基础平行和典型后坐" aria-describedby="hero-cue">
+              <source src="./keyframes/home-transition.mp4" type="video/mp4" />
+            </video>
+            <div class="hero-labels" aria-hidden="true"><span>基础平行</span><span>典型后坐</span></div>
           </div>
-          <div id="viewport">
-            <canvas
-              id="scene"
-              aria-label="可旋转的三维滑雪者，拖动或使用左右方向键环绕。"
-              tabindex="0"
-            ></canvas>
-            <div class="hud">
-              <span id="play-status" class="view-status"></span><span id="turn-label"></span>
+          <figcaption class="hero-caption">
+            <div>
+              <a href="./balance.html">换弯时怎么看出后坐？</a>
+              <p id="hero-cue">看髋相对雪靴能否向板头移动。</p>
             </div>
-            <div class="mini">
-              <span>弯形位置</span><svg id="minimap" viewBox="0 0 84 122" aria-label="双弯轨迹"></svg>
-            </div>
-            <span class="orbit-hint"><i data-icon="orbit"></i>拖动旋转 · 滚轮缩放</span>
-            <div class="scene-actions">
-              <button id="reset-camera" title="恢复初始视角" aria-label="恢复初始视角">
-                <i data-icon="orbit"></i>
-              </button>
-              <button id="fullscreen" title="展开视窗" aria-label="展开视窗">
-                <i data-icon="expand"></i>
-              </button>
-            </div>
-            <div id="scene-error" hidden></div>
-          </div>
-          <div class="movement-cue">
-            <i data-icon="cue"></i>
-            <div><strong id="cue-title"></strong><span id="cue-text"></span></div>
-          </div>
-        </section>
-        <section class="transport" aria-label="播放与时间轴">
-          <div class="transport-row">
-            <div class="playback-controls">
-              <button id="play" class="primary" title="循环播放完整双弯"><i data-icon="play"></i><span>播放</span></button>
-              <button id="previous" class="icon-button" aria-label="上一帧" title="上一帧">
-                <i data-icon="prev"></i>
-              </button>
-              <button id="next" class="icon-button" aria-label="下一帧" title="下一帧">
-                <i data-icon="next"></i>
-              </button>
-              <span class="clock" id="clock"></span>
-            </div>
-            <div class="playback-options">
-              <button id="clip-loop" class="event" aria-pressed="false"><i data-icon="loop"></i>循环播放</button>
-              <label class="play-rate"
-                ><select id="rate" aria-label="播放速度">
-                  <option value="0.5">0.5×</option>
-                  <option value="1" selected>1×</option>
-                  <option value="2">2×</option>
-                </select></label
-              >
-            </div>
-          </div>
-          <div class="timeline-wrap">
-            <div id="timeline-bands"></div><span id="clip-bracket" hidden aria-hidden="true"></span>
-            <input type="range" id="timeline" min="0" max="192" step="1" aria-label="按弯形位置逐帧查看" />
-          </div>
-          <div id="interval-track" aria-label="动作区间"></div>
-          <div class="timeline-labels">
-            <button id="rewind" class="event" title="跳到第一个弯的开始">入弯</button>
-            <div id="events"></div>
-            <button id="turn-apex" class="event" title="跳到当前弯的弯心">弯心</button>
-          </div>
-          <div id="run-alert" role="status" hidden></div>
-        </section>
-        <aside class="observation" aria-label="观察工具">
-          <section class="inspector-section">
-            <div class="card-head"><h2><i data-icon="focus"></i>动作观察</h2><button class="text-button" id="hints" aria-pressed="true">隐藏提示</button></div>
-            <div id="focus-list" role="group" aria-label="观察重点">
-              <button data-focus="roll">滚动脚踝</button><button data-focus="rotation">主动转腿</button><button data-focus="ankles">脚踝与立刃</button>
-              <button data-focus="abp">反弓（ABP）</button><button data-focus="trunk">上身收紧</button>
-              <button data-focus="hips">髋与上身</button>
-            </div>
-            <div id="lenses" role="group" aria-label="同段观察角度" hidden></div>
-          </section>
-          <section class="inspector-section">
-            <div class="card-head">
-              <h2><i data-icon="layers"></i>观察图层</h2>
-            </div>
-            <div id="layer-list">
-              <label><i data-icon="anatomy"></i><input type="checkbox" value="anatomy" checked>肌肉与骨骼</label>
-              <label><i data-icon="forces"></i><input type="checkbox" value="forces" checked>重心与受力</label>
-              <label><i data-icon="cube"></i><input type="checkbox" value="reference">滑雪者参考系</label>
-            </div>
-            <p id="layer-status" role="status"></p>
-            <div id="layer-legend" hidden></div>
-          </section>
-          <section class="inspector-section">
-            <div class="card-head"><h2><i data-icon="camera"></i>观察视角</h2></div>
-            <div id="views" role="group" aria-label="跟随滑雪者的视角">
-              <button data-view="perspective" aria-pressed="true">斜前</button
-              ><button data-view="front" aria-pressed="false">正面</button
-              ><button data-view="feet" aria-pressed="false">足部</button
-              ><button data-view="side" aria-pressed="false">滑行侧面</button
-              ><button data-view="skiSide" aria-pressed="false">雪板侧面</button
-              ><button data-view="rear" aria-pressed="false">斜后</button
-              ><button data-view="top" aria-pressed="false">俯视</button
-              ><button data-view="detail" aria-pressed="false">近景</button>
-            </div>
-          </section>
-        </aside>
-      </div>
-      <div class="supplements">
-        <details class="card folded" id="conditions">
-          <summary>
-            <span><i data-icon="adjust"></i>滑行条件</span
-            ><span class="detail-summary" id="conditions-summary"></span>
-          </summary>
-          <div class="conditions-body">
-            <div id="sliders"></div>
-            <div class="condition-selections">
-              <fieldset>
-                <legend>雪面条件</legend>
-                <div class="segmented" id="snow">
-                  <button data-value="packed" aria-pressed="true">压实雪</button
-                  ><button data-value="hard" aria-pressed="false">硬雪</button>
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>雪板预设</legend>
-                <div class="segmented" id="ski">
-                  <button data-value="long" aria-pressed="true">大弯板</button
-                  ><button data-value="short" aria-pressed="false">小弯板</button>
-                </div>
-              </fieldset>
-            </div>
-            <div class="preset-line">
-              <label for="finish">收弯场景</label
-              ><select id="finish">
-                <option value="round">深弧弯 · 62°</option>
-                <option value="open">开放弯 · 48°</option>
-              </select>
-            </div>
-          </div>
-          <button id="reset" class="text-button condition-reset">
-            <i data-icon="reset"></i>恢复默认条件
-          </button>
-        </details>
-        <details class="card folded" id="pose-analysis">
-          <summary>
-            <span><i data-icon="pose"></i>承重与关节角</span
-            ><span class="detail-summary" id="frame-number"></span>
-          </summary>
-          <div class="load-detail">
-            <div class="chart-title">
-              <h3>双板承重</h3>
-              <span class="unit">法向载荷 / N</span>
-            </div>
-            <div id="load-legend" class="chart-legend"></div>
-            <svg id="loads" class="plot" role="slider" tabindex="0" aria-label="双板法向载荷曲线"></svg>
-          </div>
-          <div id="pose-readout"></div>
-        </details>
-      </div>
+            <button type="button" class="hero-play" hidden>播放</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="home-section" aria-labelledby="issues-title">
+        <div class="home-section-heading"><h2 id="issues-title">从录像或感受找问题</h2><a href="./problems.html">问题与纠错</a></div>
+        <div class="home-grid home-grid-two">
+          <a class="home-card" href="./balance.html">
+            <img src="./keyframes/home-transition.webp" width="960" height="448" loading="lazy" decoding="async" alt="" />
+            <div><h3>滑雪时怎么看出自己后坐了？怎么改？</h3><p>从侧面连看几个弯，再做平地靴舌练习。</p></div>
+          </a>
+          <a class="home-card" href="./problems.html#thigh-fatigue">
+            <img src="./keyframes/parallel-transition.webp" width="1120" height="508" loading="lazy" decoding="async" alt="" />
+            <div><h3>滑几个弯，大腿就容易累</h3><p>回看髋与双脚的前后关系，以及膝髋屈伸的变化。</p></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="stages-title">
+        <div class="home-section-heading"><h2 id="stages-title">按已经会做的动作选阶段</h2><a href="./learn.html">完整学习路线</a></div>
+        <div class="home-grid home-grid-stages">
+          <a class="home-card home-stage green" href="./learn.html#green"><div><span>绿级</span><h3>第一次滑雪</h3><p>从直滑到犁式停车。</p></div></a>
+          <a class="home-card home-stage blue" href="./beginner.html"><div><span>蓝级</span><h3>从犁式到平行</h3><p>连起左右弯，看内板跟进。</p></div></a>
+          <a class="home-card home-stage red" href="./parallel.html"><div><span>红级</span><h3>掌握平行转弯</h3><p>从基础平行长弯入手。</p></div></a>
+          <a class="home-card home-stage black" href="./learn.html#black"><div><span>黑级</span><h3>高级技术</h3><p>了解刻滑与复杂地形。</p></div></a>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="practice-title">
+        <div class="home-section-heading"><h2 id="practice-title">下一趟练什么</h2><a href="./practices.html">全部练习</a></div>
+        <div class="home-grid home-grid-three">
+          <a class="home-card" href="./practice-boot-tongue.html">
+            <img src="./keyframes/boot-tongue-practice.webp" width="1000" height="500" loading="lazy" decoding="async" alt="" />
+            <div><h3>穿雪靴感受靴舌</h3><p>在雪上原地找轻屈和放松时的接触变化。</p></div>
+          </a>
+          <a class="home-card" href="./practice-indoor-stance.html">
+            <img src="./keyframes/indoor-stance-practice.webp" width="1000" height="500" loading="lazy" decoding="async" alt="" />
+            <div><h3>室内找脚底支撑</h3><p>穿平底鞋，从全脚掌贴地的小动作开始。</p></div>
+          </a>
+          <a class="home-card training-card" href="./training-fore-aft.html">
+            <div><h3>一次前后平衡雪场训练</h3><p>热身、专项、完整滑行、滑后复查。</p><span>打开训练</span></div>
+          </a>
+        </div>
+      </section>
     </main>
-    <footer><span>Alpine Lab</span><span>奥地利滑雪教学体系 · 双板技术分析</span></footer>
-    <dialog id="references" aria-labelledby="references-title">
-      <div class="dialog-title">
-        <h2 id="references-title">教学参考</h2>
-        <button id="close-references" class="icon-button" aria-label="关闭教学参考">
-          <i data-icon="close"></i>
-        </button>
-      </div>
-      <p>基础平行和小弯按教练口令示范脚踝滚动、换刃和主动转腿。奥地利教学大纲提供平行弯与刻滑参照。轴转和驱转的观察用语亦参考 CSIA 的旋转技能说明。</p>
-      <ul>
-        <li>
-          <a href="https://www.snowsportaustria.at/lehrwege/ski/" target="_blank" rel="noreferrer"
-            >Snowsport Austria · 滑雪教学大纲</a
-          >
-        </li>
-        <li>
-          <a href="https://www.youtube.com/watch?v=qCwLs3m6nI4" target="_blank" rel="noreferrer"
-            >Snowsports Academy · 动态平行长弯示范</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://www.skiaustria.at/Website/Seiteninhalte/Sport/Ski%20Alpin/Alpines%20Vereinsservice/Dokumente/Technikbewerbe_Bewegungsbeschreibungen_N.pdf"
-            target="_blank"
-            rel="noreferrer"
-            >Ski Austria · 技术动作说明，第 1 页</a
-          >
-        </li>
-        <li>
-          <a href="https://www.youtube.com/watch?v=vzrvqMto3Tg" target="_blank" rel="noreferrer"
-            >Ski Austria · 长半径刻滑示范</a
-          >
-        </li>
-        <li><a href="https://csia.snowpro.com/ServicesServlet/telechargement/document/The5SkillsFramework.pdf" target="_blank" rel="noreferrer">CSIA · 轴转与驱转，第 14–17 页</a></li>
-      </ul>
-      <h3>人物与场景资产</h3>
-      <p>滑雪服、面罩与装备由本项目建模。雪地反射使用 Andreas Mischok 的 Snowy Hillside 02（CC0）。<a href="/athlete/ATTRIBUTION.md" target="_blank" rel="noreferrer">来源与改编说明</a></p>
-      <p>
-        BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0
-        International. 本版选取骨与软骨等表面，减面并配准至滑雪姿态。<a
-          href="/anatomy/ATTRIBUTION.md"
-          target="_blank"
-          rel="noreferrer"
-          >资产与许可说明</a
-        >
-      </p>
-      <h3>待教练审核</h3>
-      <p>
-        两套基准姿态、转换与施压时序、抓地与限速边界，以及肌群三级阈值均待复核。力与角度为教学模型估值。
-      </p>
-    </dialog>
   </body>
 </html>
